@@ -1,0 +1,28 @@
+{
+    "_comment_system": "=== Module Pick-and-Place System Configuration ===",
+    "_note_important": "This config is for robot settings only. Vision calibration (areas, grid, offsets) is in calibration.json",
+    
+    "_comment_robot": "=== Robot Settings ===",
+    "robot_ip": "192.168.1.151",
+    "tcp_speed": 300,
+    "tcp_acc": 1000,
+    "angle_speed": 20,
+    "angle_acc": 500,
+    
+    "pick_place": {
+        "safe_height": 150,
+        "pick_height": -2,
+        "place_height": -2
+    },
+    
+    "_comment_usage": "=== How to Use ===",
+    "_step_1": "Run calibrate-all.py to create calibration.json (do this once)",
+    "_step_2": "Run vision-system-final.py (creates shared memory)",
+    "_step_3": "Run robot-controller.py (reads from shared memory)",
+    
+    "_comment_files": "=== Required Files ===",
+    "_file_1": "config.json - This file (robot settings)",
+    "_file_2": "calibration.json - Created by calibrate-all.py (grid, areas, offsets)",
+    "_file_3": "homography.pkl - Camera calibration",
+    "_file_4": "module.pt - YOLO model"
+}
