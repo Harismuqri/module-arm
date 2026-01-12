@@ -354,15 +354,25 @@ class XArmController:
         """
         Place module in tray slot.
         Uses placement coordinates (with offset to avoid obstacles).
-        
+
         Args:
-            x, y: Placement position in mm (real-world coordinates)
+            x, y: Placement position in mm (detection coordinates from grid)
         """
+        # Transform detection coordinates to robot coordinates
+        robot_x, robot_y = transform_detection_to_robot(x, y, HOMOGRAPHY)
+
         print(f"\n[Place] Slot at ({x:.1f}, {y:.1f}) mm")
-        
+        if HOMOGRAPHY is not None:
+            print(f"[Place] Transformed to robot ({robot_x:.1f}, {robot_y:.1f}) mm")
+        else:
+            offset_x = CONFIG.get("camera_offset", {}).get("x", 0.0)
+            offset_y = CONFIG.get("camera_offset", {}).get("y", 0.0)
+            if offset_x != 0 or offset_y != 0:
+                print(f"[Place] Applied offset ({offset_x:+.1f}, {offset_y:+.1f}) → ({robot_x:.1f}, {robot_y:.1f})")
+
         # Move to safe height above target
         code = self.arm.set_position(
-            x=x, y=y, z=self.safe_height,
+            x=robot_x, y=robot_y, z=self.safe_height,
             roll=180, pitch=0, yaw=0,
             speed=self.tcp_speed, mvacc=self.tcp_acc, wait=True
         )
