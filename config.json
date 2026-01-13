@@ -12,7 +12,11 @@
     "pick_place": {
         "safe_height": 150,
         "pick_height": -2,
-        "place_height": -2
+        "place_height": 30
+    },
+    
+    "pick_offset": {
+        "y": -10.0
     },
     
     "_comment_usage": "=== How to Use ===",
